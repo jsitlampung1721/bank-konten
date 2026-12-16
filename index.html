@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Konten Pendidikan SIT — Perpustakaan Digital JSIT</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Konfigurasi Warna Khas JSIT (Biru JSIT & Aksen Emas/Toska) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            jsit: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              800: '#1e3a8a', // Biru Utama JSIT
+              900: '#172554', // Biru Gelap JSIT
+              gold: '#f59e0b',
+              teal: '#0d9488',
+            },
+          },
+          boxShadow: {
+            'jsit': '0 10px 30px -10px rgba(30, 58, 138, 0.18)',
+            'jsit-lg': '0 20px 40px -15px rgba(23, 37, 84, 0.25)',
+          }
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Pola Geometris Islami Halus untuk Hero Banner */
+    .islamic-pattern {
+      background-color: #172554;
+      background-image: 
+        radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(13, 148, 136, 0.25) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2393c5fd' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Custom Scrollbar untuk Horizontal Filter di Mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-jsit-600 selection:text-white">
+
+  <!-- ==================== NAVBAR / HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        
+        <!-- Logo & Identitas JSIT -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-jsit-700 to-jsit-900 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+            <!-- Ikon Buku & Bintang SIT -->
+            <i data-lucide="book-open-check" class="w-6 h-6 text-amber-300"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-base sm:text-xl text-jsit-900 tracking-tight">
+                Bank Konten <span class="text-jsit-600">SIT</span>
+              </span>
+              <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-jsit-100 text-jsit-800 border border-jsit-200">
+                JSIT Digital
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-500 font-medium line-clamp-1">
+              Perpustakaan Digital Sumber Belajar Terpadu
+            </p>
+          </div>
+        </a>
+
+        <!-- Navigasi Cepat Desktop -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+          <a href="#jelajah-konten" class="hover:text-jsit-700 transition-colors">Jelajah Sumber</a>
+          <a href="#kategori-unggulan" class="hover:text-jsit-700 transition-colors">6 Pilar Konten</a>
+          <button onclick="openFirebaseGuide()" class="hover:text-jsit-700 transition-colors flex items-center gap-1.5">
+            <i data-lucide="cloud" class="w-4 h-4 text-jsit-600"></i>
+            <span>Deploy & Firebase</span>
+          </button>
+        </nav>
+
+        <!-- Status Koneksi & Tombol Unggah Konten -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Indikator Status Cloud -->
+          <div id="connection-badge" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200" title="Status Sinkronisasi Database">
+            <span id="connection-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="connection-text">Siap Online</span>
+          </div>
+
+          <!-- Tombol Tambah Konten -->
+          <button onclick="openAddModal()" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-jsit-800 hover:bg-jsit-700 active:scale-95 text-white font-semibold text-xs sm:text-sm shadow-md transition-all cursor-pointer">
+            <i data-lucide="plus-circle" class="w-4 h-4 text-amber-300"></i>
+            <span>Kontribusi Konten</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="islamic-pattern text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+      <div class="max-w-3xl mx-auto text-center">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-blue-100 text-xs sm:text-sm font-medium mb-5">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+          <span>Ekosistem Berbagi Guru & Sekolah Islam Terpadu</span>
+        </div>
+
+        <!-- Judul Utama -->
+        <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight mb-4">
+          Perpustakaan Digital <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-sky-300">Sumber Belajar SIT</span>
+        </h1>
+
+        <p class="text-blue-100/90 text-sm sm:text-base lg:text-lg leading-relaxed mb-8 max-w-2xl mx-auto">
+          Akses cepat modul ajar terstandar JSIT, kurikulum kekhasan, bahan ajar keislaman, video praktik baik, bank soal HOTS, hingga inspirasi manajemen sekolah anggota.
+        </p>
+
+        <!-- Search Bar Utama (Fast Instant Filter) -->
+        <div class="bg-white p-2 rounded-2xl shadow-jsit-lg max-w-2xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <div class="flex items-center flex-1 px-3 py-2">
+            <i data-lucide="search" class="w-5 h-5 text-jsit-700 mr-3 shrink-0"></i>
+            <input 
+              type="text" 
+              id="search-input" 
+              placeholder="Cari modul ajar, kurikulum, tahfidz, soal, atau sekolah..." 
+              class="w-full text-slate-800 placeholder-slate-400 text-sm sm:text-base focus:outline-none bg-transparent"
+              oninput="handleSearchAndFilter()"
+            />
+            <button id="clear-search-btn" onclick="clearSearch()" class="hidden text-slate-400 hover:text-slate-600 p-1">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <button onclick="scrollToLibrary()" class="px-6 py-3 rounded-xl bg-jsit-800 hover:bg-jsit-700 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 shrink-0">
+            <span>Temukan</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Statistik Ringkas -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-xl mx-auto mt-8 pt-6 border-t border-white/15 text-center">
+          <div>
+            <div id="stat-total" class="font-display font-extrabold text-xl sm:text-2xl text-amber-300">12</div>
+            <div class="text-[11px] sm:text-xs text-blue-200">Total Sumber Belajar</div>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-xl sm:text-2xl text-white">6 Pilar</div>
+            <div class="text-[11px] sm:text-xs text-blue-200">Kategori Terkurasi</div>
+          </div>
+          <div>
+            <div id="stat-downloads" class="font-display font-extrabold text-xl sm:text-2xl text-sky-300">1.480+</div>
+            <div class="text-[11px] sm:text-xs text-blue-200">Akses & Unduhan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6 PILAR KATEGORI UNGGULAN ==================== -->
+  <section id="kategori-unggulan" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4" id="category-cards-container">
+      <!-- Kartu Kategori Dirender Dinamis oleh JS agar interaktif & menampilkan jumlah real-time -->
+    </div>
+  </section>
+
+  <!-- ==================== AREA KATALOG & FILTER PERPUSTAKAAN ==================== -->
+  <main id="jelajah-konten" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    
+    <!-- Header Katalog & Kontrol Filter -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+      <div>
+        <h2 class="font-display font-bold text-xl sm:text-2xl text-jsit-900 flex items-center gap-2">
+          <i data-lucide="library" class="w-6 h-6 text-jsit-600"></i>
+          <span id="active-category-title">Semua Koleksi Sumber Belajar</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+          Menampilkan <span id="result-count" class="font-bold text-jsit-800">0</span> sumber belajar terverifikasi untuk guru & kepala sekolah SIT.
+        </p>
+      </div>
+
+      <!-- Filter Jenjang & Urutan -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Filter Jenjang Pendidikan SIT -->
+        <div class="flex items-center bg-white border border-slate-200 rounded-xl px-3 py-2 shadow-sm">
+          <i data-lucide="graduation-cap" class="w-4 h-4 text-jsit-600 mr-2"></i>
+          <select id="jenjang-filter" onchange="handleSearchAndFilter()" class="text-xs sm:text-sm font-medium text-slate-700 bg-transparent focus:outline-none cursor-pointer">
+            <option value="Semua">Semua Jenjang</option>
+            <option value="PAUD / TKIT">PAUD / TKIT</option>
+            <option value="SDIT">SDIT</option>
+            <option value="SMPIT">SMPIT</option>
+            <option value="SMAIT / SMKIT">SMAIT / SMKIT</option>
+            <option value="Semua Jenjang">Lintas Jenjang</option>
+          </select>
+        </div>
+
+        <!-- Urutkan -->
+        <div class="flex items-center bg-white border border-slate-200 rounded-xl px-3 py-2 shadow-sm">
+          <i data-lucide="arrow-up-down" class="w-4 h-4 text-jsit-600 mr-2"></i>
+          <select id="sort-filter" onchange="handleSearchAndFilter()" class="text-xs sm:text-sm font-medium text-slate-700 bg-transparent focus:outline-none cursor-pointer">
+            <option value="newest">Terbaru</option>
+            <option value="popular">Terpopuler</option>
+            <option value="title">Judul (A-Z)</option>
+          </select>
+        </div>
+
+        <!-- Tombol Reset Filter -->
+        <button id="reset-filters-btn" onclick="resetAllFilters()" class="hidden px-3 py-2 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-semibold border border-rose-200 transition-colors">
+          Reset Filter
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter Kategori: Dropdown di Mobile/HP (md:hidden) -->
+    <div class="block md:hidden mb-6 pb-4 border-b border-slate-200">
+      <label for="mobile-category-select" class="block text-xs font-bold text-jsit-900 mb-1.5">
+        Pilih Kategori Sumber Belajar:
+      </label>
+      <div class="relative flex items-center bg-white border border-slate-300 rounded-xl shadow-sm">
+        <i data-lucide="folder-kanban" class="w-4 h-4 text-jsit-700 ml-3.5 shrink-0"></i>
+        <select 
+          id="mobile-category-select" 
+          onchange="selectCategory(this.value)" 
+          class="w-full px-3 py-2.5 text-sm font-semibold text-jsit-950 bg-transparent focus:outline-none cursor-pointer"
+        >
+          <!-- Opsi kategori dirender via JS -->
+        </select>
+      </div>
+    </div>
+
+    <!-- Filter Pills Kategori: Horizontal di Desktop (hidden md:flex) -->
+    <div class="hidden md:flex items-center gap-2 flex-wrap pb-4 mb-6 border-b border-slate-200" id="category-pills">
+      <!-- Pills dirender via JS -->
+    </div>
+
+    <!-- Grid Kartu Konten -->
+    <div id="content-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+      <!-- Kartu Sumber Belajar dirender oleh JS -->
+    </div>
+
+    <!-- Empty State jika Pencarian Tidak Ditemukan -->
+    <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-slate-200 shadow-sm">
+      <div class="w-16 h-16 rounded-2xl bg-jsit-50 text-jsit-600 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="search-x" class="w-8 h-8"></i>
+      </div>
+      <h3 class="font-display font-bold text-lg text-slate-800 mb-1">Konten Belum Ditemukan</h3>
+      <p class="text-sm text-slate-500 max-w-md mx-auto mb-5">
+        Tidak ada sumber belajar yang cocok dengan kata kunci atau filter yang dipilih. Anda dapat mereset filter atau berkontribusi menambahkan materi baru.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button onclick="resetAllFilters()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-colors">
+          Tampilkan Semua Konten
+        </button>
+        <button onclick="openAddModal()" class="px-4 py-2.5 rounded-xl bg-jsit-800 hover:bg-jsit-700 text-white font-semibold text-sm transition-colors">
+          + Tambah Konten Baru
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== BANNER DEPLOY GITHUB & FIREBASE ==================== -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="rounded-3xl bg-gradient-to-r from-jsit-900 via-jsit-800 to-blue-800 p-6 sm:p-10 text-white shadow-jsit-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-semibold mb-3">
+          <i data-lucide="rocket" class="w-3.5 h-3.5"></i>
+          <span>Siap Hosting Gratis di GitHub Pages + Firebase</span>
+        </div>
+        <h3 class="font-display font-bold text-xl sm:text-2xl mb-2">
+          Ingin Menjadikan Aplikasi Ini Online Secara Permanen?
+        </h3>
+        <p class="text-blue-100 text-xs sm:text-sm leading-relaxed">
+          Seluruh aplikasi ini dikemas dalam <strong>1 file tunggal (index.html)</strong> yang super ringan dan sudah tertanam struktur <strong>Firebase Firestore</strong>. Cukup tempel konfigurasi proyek Firebase Anda dan unggah ke GitHub Pages.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <button onclick="openFirebaseGuide()" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-jsit-950 font-bold text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
+          <i data-lucide="code-2" class="w-4 h-4"></i>
+          <span>Panduan Integrasi & Deploy</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-jsit-950 text-slate-300 border-t border-jsit-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-jsit-800 flex items-center justify-center text-amber-300">
+            <i data-lucide="book-open-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="font-display font-bold text-white text-base">Bank Konten Pendidikan SIT</div>
+            <div class="text-xs text-slate-400">Membina Generasi Rabbani Berkarakter & Berprestasi</div>
+          </div>
+        </div>
+        <div class="text-xs text-slate-400 text-center md:text-right">
+          <p>&copy; 2026 Perpustakaan Digital Sekolah Islam Terpadu. Fast-Loading Single File Architecture.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL PRATINJAU KONTEN ==================== -->
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fadeIn">
+      <div class="p-6 sm:p-8">
+        <!-- Header Modal -->
+        <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modal-category-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-jsit-100 text-jsit-800">
+              Modul Ajar
+            </span>
+            <span id="modal-jenjang-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+              SDIT
+            </span>
+          </div>
+          <button onclick="closePreviewModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Judul & Penulis -->
+        <div class="mt-4">
+          <h3 id="modal-title" class="font-display font-bold text-xl sm:text-2xl text-jsit-950 leading-snug">
+            Judul Konten
+          </h3>
+          <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 mt-2">
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="school" class="w-4 h-4 text-jsit-600"></i>
+              <strong id="modal-author" class="text-slate-700">Nama Sekolah / Guru</strong>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="file-type" class="w-4 h-4 text-jsit-600"></i>
+              <span id="modal-format">PDF / Dokumen</span>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="download" class="w-4 h-4 text-jsit-600"></i>
+              <span id="modal-downloads">0</span> kali diakses
+            </span>
+          </div>
+        </div>
+
+        <!-- Deskripsi & Ringkasan Materi -->
+        <div class="mt-5 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-jsit-800 mb-2">Deskripsi & Cakupan Materi</h4>
+          <p id="modal-description" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+            Deskripsi lengkap materi...
+          </p>
+        </div>
+
+        <!-- Tag Kata Kunci -->
+        <div class="mt-4 flex flex-wrap gap-1.5" id="modal-tags"></div>
+
+        <!-- Aksi Unduh / Buka Tautan -->
+        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-end gap-3">
+          <button onclick="closePreviewModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold text-sm transition-colors">
+            Tutup
+          </button>
+          <a id="modal-action-link" href="#" target="_blank" rel="noopener noreferrer" onclick="incrementDownloadCount()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-jsit-800 hover:bg-jsit-700 text-white font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+            <i data-lucide="external-link" class="w-4 h-4 text-amber-300"></i>
+            <span id="modal-action-text">Buka / Unduh Sumber Belajar</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL TAMBAH / KONTRIBUSI KONTEN ==================== -->
+  <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <form id="add-content-form" onsubmit="handleAddContent(event)" class="p-6 sm:p-8">
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-jsit-100 text-jsit-800 flex items-center justify-center">
+              <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-jsit-950">Kontribusi Sumber Belajar</h3>
+              <p class="text-xs text-slate-500">Bagikan perangkat ajar terbaik sekolah Anda untuk jaringan SIT</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeAddModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="space-y-4 mt-5">
+          <!-- Judul Konten -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Judul Sumber Belajar *</label>
+            <input type="text" id="input-title" required placeholder="Contoh: Modul Ajar IPAS Kelas 4 Berbasis Tadabbur Alam" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-jsit-600 focus:ring-2 focus:ring-jsit-100" />
+          </div>
+
+          <!-- Kategori & Jenjang -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kategori 6 Pilar SIT *</label>
+              <select id="input-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-jsit-600">
+                <option value="Modul ajar">Modul ajar</option>
+                <option value="Kurikulum dan perangkat pembelajaran">Kurikulum dan perangkat pembelajaran</option>
+                <option value="Bahan ajar keislaman">Bahan ajar keislaman</option>
+                <option value="Video praktik baik pembelajaran">Video praktik baik pembelajaran</option>
+                <option value="Bank soal">Bank soal</option>
+                <option value="Best practice sekolah anggota">Best practice sekolah anggota</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Jenjang Pendidikan *</label>
+              <select id="input-jenjang" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-jsit-600">
+                <option value="PAUD / TKIT">PAUD / TKIT</option>
+                <option value="SDIT">SDIT</option>
+                <option value="SMPIT">SMPIT</option>
+                <option value="SMAIT / SMKIT">SMAIT / SMKIT</option>
+                <option value="Semua Jenjang">Semua Jenjang</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Kontributor & Format -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-bold text-slate-700">Sekolah / Kontributor *</label>
+                <span id="school-sync-status" class="text-[10px] font-semibold text-jsit-600 flex items-center gap-1">
+                  <i data-lucide="refresh-cw" class="w-3 h-3 animate-spin"></i>
+                  <span>Memuat data...</span>
+                </span>
+              </div>
+              <input 
+                type="text" 
+                id="input-author" 
+                list="school-list-options"
+                required 
+                placeholder="Pilih atau ketik nama sekolah SIT..." 
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-jsit-600" 
+              />
+              <datalist id="school-list-options">
+                <!-- Daftar sekolah ditarik otomatis dari Google Sheets -->
+              </datalist>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Format Media *</label>
+              <select id="input-format" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-jsit-600">
+                <option value="Dokumen PDF">Dokumen PDF</option>
+                <option value="Word / Editable">Word / Editable</option>
+                <option value="Video Pembelajaran">Video Pembelajaran</option>
+                <option value="Slide Presentasi">Slide Presentasi</option>
+                <option value="Paket Soal & Kisi-kisi">Paket Soal & Kisi-kisi</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tautan Google Drive / YouTube / Sumber -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tautan Sumber (Google Drive / YouTube / Portal) *</label>
+            <input type="url" id="input-url" required placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-jsit-600" />
+          </div>
+
+          <!-- Deskripsi -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Ringkasan Materi *</label>
+            <textarea id="input-description" rows="3" required placeholder="Jelaskan tujuan pembelajaran, pendekatan TERPADU (Telaah, Eksplorasi, Rumuskan, Presentasikan, Aplikasikan, Duniawi, Ukhrowi), dan manfaatnya..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-jsit-600"></textarea>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeAddModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold text-sm">
+            Batal
+          </button>
+          <button type="submit" id="submit-btn" class="px-6 py-2.5 rounded-xl bg-jsit-800 hover:bg-jsit-700 text-white font-semibold text-sm shadow-md flex items-center gap-2">
+            <i data-lucide="send" class="w-4 h-4 text-amber-300"></i>
+            <span>Publikasikan ke Bank Konten</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PANDUAN DEPLOY GITHUB & FIREBASE ==================== -->
+  <div id="firebase-guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 sm:p-8">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+            <i data-lucide="flame" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-jsit-950">Panduan Online: GitHub Pages + Firebase</h3>
+            <p class="text-xs text-slate-500">Langkah cepat menjadikan Bank Konten SIT live 24 jam gratis</p>
+          </div>
+        </div>
+        <button onclick="closeFirebaseGuide()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4 mt-5 text-sm text-slate-700 leading-relaxed">
+        <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-100">
+          <h4 class="font-bold text-jsit-900 mb-1">Langkah 1: Siapkan Proyek Firebase</h4>
+          <ol class="list-decimal list-inside space-y-1 text-xs sm:text-sm text-slate-700">
+            <li>Buka <strong>console.firebase.google.com</strong> lalu klik <em>Add Project</em>.</li>
+            <li>Aktifkan <strong>Authentication</strong> &rarr; pilih metode <strong>Anonymous</strong> (Enable).</li>
+            <li>Aktifkan <strong>Firestore Database</strong> &rarr; pilih <em>Start in production/test mode</em>.</li>
+            <li>Masuk ke <em>Project Settings</em> &rarr; daftarkan aplikasi Web (<code>&lt;/&gt;</code>) dan salin objek <code>firebaseConfig</code>.</li>
+          </ol>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider">Langkah 2: Tempel Config di File index.html</h4>
+            <button onclick="copyConfigSnippet()" class="px-2.5 py-1 rounded-lg bg-jsit-800 text-white text-xs font-semibold hover:bg-jsit-700 flex items-center gap-1">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Salin Contoh</span>
+            </button>
+          </div>
+          <pre id="config-snippet" class="text-xs bg-slate-900 text-sky-300 p-3 rounded-xl overflow-x-auto">const MANUAL_FIREBASE_CONFIG = {
+  apiKey: "AIzaSy...",
+  authDomain: "bank-konten-sit.firebaseapp.com",
+  projectId: "bank-konten-sit",
+  storageBucket: "bank-konten-sit.appspot.com",
+  messagingSenderId: "123456789",
+  appId: "1:123456789:web:abcdef"
+};</pre>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+          <h4 class="font-bold text-emerald-900 mb-1">Langkah 3: Deploy ke GitHub Pages</h4>
+          <ol class="list-decimal list-inside space-y-1 text-xs sm:text-sm text-slate-700">
+            <li>Buat repositori baru di GitHub (misal: <code>bank-konten-sit</code>).</li>
+            <li>Unggah file <code>index.html</code> ini ke repositori tersebut.</li>
+            <li>Buka menu <strong>Settings &rarr; Pages</strong>, pilih branch <code>main</code> lalu klik <strong>Save</strong>.</li>
+            <li>Dalam 1 menit, website Bank Konten SIT Anda resmi online!</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end">
+        <button onclick="closeFirebaseGuide()" class="px-5 py-2.5 rounded-xl bg-jsit-800 text-white font-semibold text-sm hover:bg-jsit-700">
+          Mengerti, Siap Deploy!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3 rounded-2xl bg-jsit-950 text-white text-sm font-medium shadow-xl border border-jsit-700">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+    <span id="toast-message">Berhasil disimpan!</span>
+  </div>
+
+  <!-- ==================== SCRIPT UTAMA & INTEGRASI FIREBASE ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /**
+     * ============================================================================
+     * KONFIGURASI FIREBASE UNTUK GITHUB PAGES
+     * Saat Anda siap online di GitHub, ganti nilai null di bawah dengan objek
+     * firebaseConfig dari Firebase Console Anda.
+     * ============================================================================
+     */
+    const MANUAL_FIREBASE_CONFIG = null;
+
+    // Definisi 6 Kategori Utama sesuai Permintaan
+    const CATEGORIES = [
+      {
+        id: 'Modul ajar',
+        label: 'Modul ajar',
+        short: 'Modul Ajar',
+        icon: 'book-open',
+        color: 'from-blue-600 to-jsit-800',
+        bgLight: 'bg-blue-50 text-blue-700 border-blue-200',
+        desc: 'RPP & Modul Ajar Kurikulum Merdeka berpendekatan TERPADU'
+      },
+      {
+        id: 'Kurikulum dan perangkat pembelajaran',
+        label: 'Kurikulum dan perangkat pembelajaran',
+        short: 'Kurikulum & Perangkat',
+        icon: 'layers',
+        color: 'from-sky-600 to-blue-800',
+        bgLight: 'bg-sky-50 text-sky-700 border-sky-200',
+        desc: 'ATP, Prota, Promes, Standar Mutu Kekhasan SIT'
+      },
+      {
+        id: 'Bahan ajar keislaman',
+        label: 'Bahan ajar keislaman',
+        short: 'Bahan Keislaman',
+        icon: 'moon-star',
+        color: 'from-teal-600 to-emerald-800',
+        bgLight: 'bg-teal-50 text-teal-700 border-teal-200',
+        desc: 'Al-Qur’an, Tahfidz, Bahasa Arab, Sirah, & Bina Pribadi Islami'
+      },
+      {
+        id: 'Video praktik baik pembelajaran',
+        label: 'Video praktik baik pembelajaran',
+        short: 'Video Praktik Baik',
+        icon: 'play-circle',
+        color: 'from-indigo-600 to-jsit-900',
+        bgLight: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        desc: 'Microteaching, ice breaking islami, & pembelajaran aktif'
+      },
+      {
+        id: 'Bank soal',
+        label: 'Bank soal',
+        short: 'Bank Soal',
+        icon: 'file-check-2',
+        color: 'from-amber-500 to-orange-700',
+        bgLight: 'bg-amber-50 text-amber-800 border-amber-200',
+        desc: 'Kisi-kisi, Asesmen Sumatif, HOTS, & Literasi Numerasi'
+      },
+      {
+        id: 'Best practice sekolah anggota',
+        label: 'Best practice sekolah anggota',
+        short: 'Best Practice SIT',
+        icon: 'award',
+        color: 'from-cyan-600 to-jsit-800',
+        bgLight: 'bg-cyan-50 text-cyan-800 border-cyan-200',
+        desc: 'Inovasi manajemen sekolah, parenting, & program unggulan SIT'
+      }
+    ];
+
+    // Data Koleksi Awal Berkualitas Tinggi (Langsung Tampil Cepat Sebelum/Tanpa Cloud)
+    const INITIAL_CONTENT = [
+      {
+        id: 'seed-1',
+        title: 'Modul Ajar IPAS Fase B: Ekosistem & Tadabbur Ayat Kauniyah',
+        category: 'Modul ajar',
+        jenjang: 'SDIT',
+        author: 'SDIT Darul Ilmi',
+        format: 'Dokumen PDF',
+        downloads: 342,
+        url: 'https://drive.google.com',
+        createdAt: 1734300000000,
+        tags: ['TERPADU', 'IPAS', 'Fase B', 'Tadabbur'],
+        description: 'Modul ajar lengkap dengan sintaks pembelajaran TERPADU (Telaah, Eksplorasi, Rumuskan, Presentasikan, Aplikasikan, Duniawi, Ukhrowi) untuk kelas 4 SDIT, dilengkapi LKPD dan rubrik penilaian karakter.'
+      },
+      {
+        id: 'seed-2',
+        title: 'Perangkat Kurikulum Kekhasan SIT & Pemetaan ATP Lengkap',
+        category: 'Kurikulum dan perangkat pembelajaran',
+        jenjang: 'SMPIT',
+        author: 'Tim Kurikulum Wilayah JSIT',
+        format: 'Word / Editable',
+        downloads: 289,
+        url: 'https://drive.google.com',
+        createdAt: 1734250000000,
+        tags: ['ATP', 'Prota', 'Promes', 'Standar Mutu JSIT'],
+        description: 'Dokumen acuan penyusunan KOSP (Kurikulum Operasional Satuan Pendidikan) yang mengintegrasikan Standar Kompetensi Lulusan (SKL) Sekolah Islam Terpadu ke seluruh mata pelajaran.'
+      },
+      {
+        id: 'seed-3',
+        title: 'Panduan Murojaah & Modul Tahfidz Metode Talaqqi Juz 30',
+        category: 'Bahan ajar keislaman',
+        jenjang: 'PAUD / TKIT',
+        author: 'TKIT Cahaya Rabbani',
+        format: 'Dokumen PDF',
+        downloads: 415,
+        url: 'https://drive.google.com',
+        createdAt: 1734200000000,
+        tags: ['Tahfidz', 'Juz 30', 'Talaqqi', 'Anak Usia Dini'],
+        description: 'Buku saku guru dan orang tua untuk membimbing hafalan surat-surat pendek anak usia dini dengan pendekatan bermain, kisah asbabun nuzul, dan kartu capaian mutqin.'
+      },
+      {
+        id: 'seed-4',
+        title: 'Video Praktik Baik: Pembelajaran Matematika Kontekstual Berbasis Proyek',
+        category: 'Video praktik baik pembelajaran',
+        jenjang: 'SMPIT',
+        author: 'Ustadz Ahmad Fauzi, S.Pd. (SMPIT Al-Madinah)',
+        format: 'Video Pembelajaran',
+        downloads: 198,
+        url: 'https://www.youtube.com',
+        createdAt: 1734150000000,
+        tags: ['PjBL', 'Matematika', 'Numerasi', 'Aktif'],
+        description: 'Rekaman praktik baik pembelajaran di kelas VIII menggunakan proyek perancangan denah masjid sekolah untuk memahami konsep perbandingan dan skala.'
+      },
+      {
+        id: 'seed-5',
+        title: 'Paket Bank Soal HOTS Sumatif Akhir Semester & Kisi-Kisi Terintegrasi Nilai Islam',
+        category: 'Bank soal',
+        jenjang: 'SMAIT / SMKIT',
+        author: 'MGMP Sains SMAIT',
+        format: 'Paket Soal & Kisi-kisi',
+        downloads: 312,
+        url: 'https://drive.google.com',
+        createdAt: 1734100000000,
+        tags: ['HOTS', 'Asesmen', 'Kisi-kisi', 'SMAIT'],
+        description: 'Kumpulan soal pilihan ganda kompleks, isian singkat, dan uraian berbasis stimulus literasi sains yang dikaitkan dengan fenomena kebesaran Allah SWT.'
+      },
+      {
+        id: 'seed-6',
+        title: 'Best Practice: Program Sekolah Orang Tua (Parenting Nabawiyah) Berkelanjutan',
+        category: 'Best practice sekolah anggota',
+        jenjang: 'Semua Jenjang',
+        author: 'SIT Insan Kamil',
+        format: 'Slide Presentasi',
+        downloads: 264,
+        url: 'https://drive.google.com',
+        createdAt: 1734050000000,
+        tags: ['Parenting', 'Manajemen Sekolah', 'Sinergi Orang Tua'],
+        description: 'Dokumentasi tata kelola komite sekolah dan kurikulum parenting bulanan yang berhasil meningkatkan kehadiran ayah dalam pengambilan rapor hingga 92%.'
+      }
+    ];
+
+    // State Aplikasi
+    let allContents = [...INITIAL_CONTENT];
+    let selectedCategory = 'Semua';
+    let currentPreviewItem = null;
+    let db = null;
+    let currentUser = null;
+    let isFirebaseLive = false;
+    let schoolDirectory = [];
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'jsit-bank-konten';
+    const GOOGLE_SHEET_ID = '1rOYZi4FViUf2QfyysuXIBDyQoVVVrCmEEhxoPw2cPv4';
+
+    /**
+     * Menarik Data Sekolah Anggota dari Google Sheets secara Cepat
+     */
+    async function loadSchoolsFromGoogleSheet() {
+      const statusEl = document.getElementById('school-sync-status');
+      const datalistEl = document.getElementById('school-list-options');
+
+      // Fallback daftar sekolah jika Google Sheet belum disetel "Anyone with the link can view"
+      const fallbackSchools = [
+        'SDIT Darul Ilmi',
+        'SMPIT Al-Madinah',
+        'TKIT Cahaya Rabbani',
+        'SIT Insan Kamil',
+        'SDIT Al-Hikmah',
+        'SMPIT Fitrah Insani',
+        'SMAIT Baitul Jannah'
+      ];
+
+      try {
+        // Menggunakan endpoint publik CSV Google Sheets (fast-loading & tanpa API key)
+        const csvUrl = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:csv`;
+        const response = await fetch(csvUrl);
+
+        if (!response.ok) throw new Error('Gagal mengakses Google Sheet');
+
+        const csvText = await response.text();
+        // Deteksi jika Google mengembalikan halaman login HTML (artinya sheet belum publik)
+        if (csvText.trim().startsWith('<!DOCTYPE html') || csvText.includes('accounts.google.com')) {
+          throw new Error('Spreadsheet memerlukan izin akses publik (Viewer)');
+        }
+
+        const rows = parseCSV(csvText);
+        const extractedSchools = new Set();
+
+        rows.forEach((cols, rowIndex) => {
+          if (!cols || cols.length === 0) return;
+
+          // Cari kolom yang mengandung nama sekolah (SDIT, SMPIT, SMAIT, TKIT, PAUD, SIT, dll) atau ambil kolom pertama/kedua non-header
+          cols.forEach((cell) => {
+            const clean = cell.replace(/^"|"$/g, '').trim();
+            if (!clean || clean.length < 3) return;
+
+            // Lewati baris header umum
+            const lower = clean.toLowerCase();
+            if (
+              rowIndex === 0 &&
+              (lower === 'no' ||
+                lower === 'nomor' ||
+                lower.includes('nama sekolah') ||
+                lower.includes('satuan pendidikan') ||
+                lower === 'sekolah' ||
+                lower === 'kabupaten' ||
+                lower === 'kota')
+            ) {
+              return;
+            }
+
+            // Prioritaskan sel yang merujuk nama satuan pendidikan atau kolom teks utama (bukan angka murni)
+            if (isNaN(Number(clean))) {
+              if (
+                /(sdit|smpit|smait|smkit|tkit|paud|sit|slbit|sekolah|yayasan)/i.test(clean) ||
+                cols.length === 1
+              ) {
+                extractedSchools.add(clean);
+              }
+            }
+          });
+        });
+
+        // Jika pola spesifik belum menangkap, ambil kolom kedua (index 1) atau pertama (index 0) dari data
+        if (extractedSchools.size === 0 && rows.length > 1) {
+          rows.slice(1).forEach((cols) => {
+            const candidate = (cols[1] && isNaN(Number(cols[1])) ? cols[1] : cols[0] || '').trim();
+            if (candidate && isNaN(Number(candidate))) {
+              extractedSchools.add(candidate);
+            }
+          });
+        }
+
+        schoolDirectory = extractedSchools.size > 0 ? Array.from(extractedSchools).sort() : fallbackSchools;
+
+        if (datalistEl) {
+          datalistEl.innerHTML = schoolDirectory
+            .map((school) => `<option value="${escapeHTML(school)}"></option>`)
+            .join('');
+        }
+
+        if (statusEl) {
+          statusEl.className = 'text-[10px] font-semibold text-emerald-700 flex items-center gap-1';
+          statusEl.innerHTML = `<i data-lucide="check-circle" class="w-3 h-3"></i><span>${schoolDirectory.length} Sekolah Terhubung</span>`;
+          lucide.createIcons();
+        }
+      } catch (err) {
+        console.warn('Info Google Sheets:', err.message);
+        schoolDirectory = fallbackSchools;
+        if (datalistEl) {
+          datalistEl.innerHTML = schoolDirectory
+            .map((school) => `<option value="${escapeHTML(school)}"></option>`)
+            .join('');
+        }
+        if (statusEl) {
+          statusEl.className = 'text-[10px] font-medium text-amber-700 flex items-center gap-1';
+          statusEl.title = 'Pastikan Google Sheet diatur ke "Siapa saja yang memiliki link dapat melihat" agar otomatis sinkron';
+          statusEl.innerHTML = `<i data-lucide="info" class="w-3 h-3"></i><span>Ketik / Pilih Sekolah</span>`;
+          lucide.createIcons();
+        }
+      }
+    }
+
+    /**
+     * Parser CSV Ringan untuk Membaca Data Google Sheets
+     */
+    function parseCSV(text) {
+      const result = [];
+      let row = [];
+      let inQuotes = false;
+      let val = '';
+
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (char === '"') {
+          if (inQuotes && next === '"') {
+            val += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (char === ',' && !inQuotes) {
+          row.push(val);
+          val = '';
+        } else if ((char === '\n' || (char === '\r' && next === '\n')) && !inQuotes) {
+          if (char === '\r') i++;
+          row.push(val);
+          result.push(row);
+          row = [];
+          val = '';
+        } else {
+          val += char;
+        }
+      }
+      if (val || row.length > 0) {
+        row.push(val);
+        result.push(row);
+      }
+      return result;
+    }
+
+    /**
+     * Inisialisasi Firebase Firestore (Mendukung Environment & GitHub Pages)
+     */
+    async function initCloudDatabase() {
+      const badgeEl = document.getElementById('connection-badge');
+      const dotEl = document.getElementById('connection-dot');
+      const textEl = document.getElementById('connection-text');
+
+      try {
+        let firebaseConfig = null;
+
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          firebaseConfig = JSON.parse(__firebase_config);
+        } else if (MANUAL_FIREBASE_CONFIG && MANUAL_FIREBASE_CONFIG.apiKey) {
+          firebaseConfig = MANUAL_FIREBASE_CONFIG;
+        }
+
+        if (!firebaseConfig) {
+          // Mode Lokal / Demo Siap Pakai jika belum ditempel config Firebase
+          if (badgeEl) {
+            badgeEl.className = 'hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-blue-50 text-jsit-800 border border-blue-200';
+            dotEl.className = 'w-2 h-2 rounded-full bg-jsit-600';
+            textEl.textContent = 'Mode Pratinjau Cepat';
+          }
+          return;
+        }
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Auth sebelum query Firestore
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) return;
+
+        isFirebaseLive = true;
+        if (badgeEl) {
+          badgeEl.className = 'hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200';
+          dotEl.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+          textEl.textContent = 'Cloud Firebase Aktif';
+        }
+
+        // RULE 1 & 2: Path publik standar tanpa query kompleks
+        const publicColRef = collection(db, 'artifacts', appId, 'public', 'data', 'konten_sit');
+
+        onSnapshot(
+          publicColRef,
+          (snapshot) => {
+            const cloudItems = [];
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data();
+              cloudItems.push({
+                id: docSnap.id,
+                ...data,
+                createdAt: data.createdAt?.toMillis ? data.createdAt.toMillis() : (data.createdAt || Date.now()),
+                isCloud: true
+              });
+            });
+
+            // Gabungkan data cloud dengan data koleksi awal agar perpustakaan selalu kaya
+            allContents = [...cloudItems, ...INITIAL_CONTENT];
+            renderCategoryCards();
+            renderCategoryPills();
+            handleSearchAndFilter();
+          },
+          (error) => {
+            console.error('Firestore listener error:', error);
+          }
+        );
+      } catch (err) {
+        console.warn('Menjalankan mode offline/lokal:', err);
+      }
+    }
+
+    /**
+     * Render 6 Kartu Pilar Kategori Unggulan di Bagian Atas
+     */
+    function renderCategoryCards() {
+      const container = document.getElementById('category-cards-container');
+      if (!container) return;
+
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const count = allContents.filter((item) => item.category === cat.id).length;
+        const isSelected = selectedCategory === cat.id;
+
+        return `
+          <button 
+            onclick="selectCategory('${cat.id}')"
+            class="text-left p-4 rounded-2xl transition-all duration-200 border cursor-pointer group flex flex-col justify-between ${
+              isSelected
+                ? 'bg-jsit-900 text-white border-jsit-700 shadow-jsit-lg -translate-y-1'
+                : 'bg-white text-slate-800 border-slate-200/90 shadow-jsit hover:-translate-y-1 hover:border-jsit-300'
+            }"
+          >
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${cat.color} text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                <i data-lucide="${cat.icon}" class="w-5 h-5"></i>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                isSelected ? 'bg-amber-400 text-jsit-950' : 'bg-jsit-50 text-jsit-800'
+              }">
+                ${count}
+              </span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xs sm:text-sm leading-snug mb-1 ${
+                isSelected ? 'text-white' : 'text-jsit-950 group-hover:text-jsit-700'
+              }">
+                ${cat.label}
+              </h3>
+              <p class="text-[11px] line-clamp-2 ${isSelected ? 'text-blue-200' : 'text-slate-500'}">
+                ${cat.desc}
+              </p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    /**
+     * Render Filter Pills Horizontal (Desktop) & Dropdown Select (Mobile/HP)
+     */
+    function renderCategoryPills() {
+      const pillsContainer = document.getElementById('category-pills');
+      const mobileSelect = document.getElementById('mobile-category-select');
+
+      const allOption = { id: 'Semua', label: 'Semua Kategori' };
+      const list = [allOption, ...CATEGORIES];
+
+      // 1. Render Tombol Horizontal untuk Desktop
+      if (pillsContainer) {
+        pillsContainer.innerHTML = list.map((cat) => {
+          const isActive = selectedCategory === cat.id;
+          return `
+            <button 
+              onclick="selectCategory('${cat.id}')"
+              class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                isActive 
+                  ? 'bg-jsit-800 text-white shadow-sm' 
+                  : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+              }"
+            >
+              ${cat.label}
+            </button>
+          `;
+        }).join('');
+      }
+
+      // 2. Render Dropdown untuk Tampilan Mobile / HP
+      if (mobileSelect) {
+        mobileSelect.innerHTML = list.map((cat) => {
+          const count = cat.id === 'Semua'
+            ? allContents.length
+            : allContents.filter((item) => item.category === cat.id).length;
+          return `
+            <option value="${cat.id}" ${selectedCategory === cat.id ? 'selected' : ''}>
+              ${cat.label} (${count})
+            </option>
+          `;
+        }).join('');
+      }
+    }
+
+    /**
+     * Pilih Kategori & Perbarui Tampilan
+     */
+    window.selectCategory = function (catId) {
+      selectedCategory = catId;
+      document.getElementById('active-category-title').textContent =
+        catId === 'Semua' ? 'Semua Koleksi Sumber Belajar' : catId;
+
+      renderCategoryCards();
+      renderCategoryPills();
+      handleSearchAndFilter();
+    };
+
+    /**
+     * Pencarian Instan, Filter Jenjang, & Pengurutan
+     */
+    window.handleSearchAndFilter = function () {
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const jenjang = document.getElementById('jenjang-filter').value;
+      const sortBy = document.getElementById('sort-filter').value;
+
+      // Tampilkan tombol clear search jika ada ketikan
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (query.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      // Tampilkan tombol reset filter jika ada filter aktif
+      const resetBtn = document.getElementById('reset-filters-btn');
+      if (selectedCategory !== 'Semua' || jenjang !== 'Semua' || query.length > 0) {
+        resetBtn.classList.remove('hidden');
+      } else {
+        resetBtn.classList.add('hidden');
+      }
+
+      // Filter in-memory super cepat
+      let filtered = allContents.filter((item) => {
+        const matchCat = selectedCategory === 'Semua' || item.category === selectedCategory;
+        const matchJenjang = jenjang === 'Semua' || item.jenjang === jenjang;
+        const matchQuery =
+          !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.description.toLowerCase().includes(query) ||
+          item.author.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query) ||
+          (item.tags && item.tags.some((t) => t.toLowerCase().includes(query)));
+
+        return matchCat && matchJenjang && matchQuery;
+      });
+
+      // Urutkan
+      if (sortBy === 'popular') {
+        filtered.sort((a, b) => (b.downloads || 0) - (a.downloads || 0));
+      } else if (sortBy === 'title') {
+        filtered.sort((a, b) => a.title.localeCompare(b.title));
+      } else {
+        filtered.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      }
+
+      renderContentGrid(filtered);
+      updateHeroStats();
+    };
+
+    /**
+     * Render Kartu Sumber Belajar ke Grid
+     */
+    function renderContentGrid(items) {
+      const grid = document.getElementById('content-grid');
+      const emptyState = document.getElementById('empty-state');
+      const countEl = document.getElementById('result-count');
+
+      countEl.textContent = items.length;
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = items.map((item) => {
+        const catMeta = CATEGORIES.find((c) => c.id === item.category) || CATEGORIES[0];
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-jsit hover:border-jsit-300 transition-all duration-200 flex flex-col justify-between overflow-hidden group">
+            <div class="p-5 sm:p-6">
+              <!-- Baris Atas: Kategori & Jenjang -->
+              <div class="flex items-center justify-between gap-2 mb-3.5">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold border ${catMeta.bgLight} line-clamp-1">
+                  <i data-lucide="${catMeta.icon}" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span class="truncate">${catMeta.short}</span>
+                </span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-700 shrink-0">
+                  ${item.jenjang}
+                </span>
+              </div>
+
+              <!-- Judul Konten -->
+              <h3 
+                onclick="openPreviewModal('${item.id}')"
+                class="font-display font-bold text-base sm:text-lg text-jsit-950 group-hover:text-jsit-600 transition-colors leading-snug mb-2.5 cursor-pointer line-clamp-2"
+              >
+                ${escapeHTML(item.title)}
+              </h3>
+
+              <!-- Ringkasan -->
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3 mb-4">
+                ${escapeHTML(item.description)}
+              </p>
+
+              <!-- Info Kontributor -->
+              <div class="flex items-center gap-2 text-xs text-slate-500 pt-3 border-t border-slate-100">
+                <i data-lucide="school" class="w-4 h-4 text-jsit-600 shrink-0"></i>
+                <span class="truncate font-medium text-slate-700">${escapeHTML(item.author)}</span>
+              </div>
+            </div>
+
+            <!-- Footer Kartu: Format, Jumlah Akses, & Tombol Lihat -->
+            <div class="px-5 py-3.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3 text-xs text-slate-500">
+                <span class="font-medium text-slate-600">${escapeHTML(item.format)}</span>
+                <span>&bull;</span>
+                <span class="flex items-center gap-1">
+                  <i data-lucide="eye" class="w-3.5 h-3.5 text-jsit-600"></i>
+                  ${item.downloads || 0}
+                </span>
+              </div>
+
+              <button 
+                onclick="openPreviewModal('${item.id}')"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-jsit-800 hover:bg-jsit-700 text-white text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <span>Detail</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-amber-300"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    /**
+     * Perbarui Statistik di Hero
+     */
+    function updateHeroStats() {
+      document.getElementById('stat-total').textContent = allContents.length;
+      const totalAccess = allContents.reduce((acc, item) => acc + (item.downloads || 0), 0);
+      document.getElementById('stat-downloads').textContent = totalAccess.toLocaleString('id-ID') + '+';
+    }
+
+    /**
+     * Modal Pratinjau Detail Sumber Belajar
+     */
+    window.openPreviewModal = function (id) {
+      const item = allContents.find((c) => c.id === id);
+      if (!item) return;
+      currentPreviewItem = item;
+
+      document.getElementById('modal-category-badge').textContent = item.category;
+      document.getElementById('modal-jenjang-badge').textContent = item.jenjang;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-author').textContent = item.author;
+      document.getElementById('modal-format').textContent = item.format;
+      document.getElementById('modal-downloads').textContent = item.downloads || 0;
+      document.getElementById('modal-description').textContent = item.description;
+
+      const actionLink = document.getElementById('modal-action-link');
+      actionLink.href = item.url || '#';
+
+      const tagsContainer = document.getElementById('modal-tags');
+      const tags = item.tags || [item.category, item.jenjang, 'JSIT'];
+      tagsContainer.innerHTML = tags
+        .map(
+          (tag) =>
+            `<span class="px-2.5 py-1 rounded-lg bg-blue-50 text-jsit-800 text-xs font-medium">#${escapeHTML(tag)}</span>`
+        )
+        .join('');
+
+      const modal = document.getElementById('preview-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    };
+
+    window.closePreviewModal = function () {
+      const modal = document.getElementById('preview-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    /**
+     * Tambah Counter Akses/Unduhan (Sinkron ke Firestore jika aktif)
+     */
+    window.incrementDownloadCount = async function () {
+      if (!currentPreviewItem) return;
+      currentPreviewItem.downloads = (currentPreviewItem.downloads || 0) + 1;
+      document.getElementById('modal-downloads').textContent = currentPreviewItem.downloads;
+      handleSearchAndFilter();
+
+      if (isFirebaseLive && db && currentUser && currentPreviewItem.isCloud) {
+        try {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'konten_sit', currentPreviewItem.id);
+          await updateDoc(docRef, {
+            downloads: increment(1)
+          });
+        } catch (e) {
+          console.warn('Gagal update counter cloud:', e);
+        }
+      }
+    };
+
+    /**
+     * Modal Tambah Konten Baru
+     */
+    window.openAddModal = function () {
+      const modal = document.getElementById('add-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    };
+
+    window.closeAddModal = function () {
+      const modal = document.getElementById('add-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    /**
+     * Proses Simpan Konten Baru (Ke Firebase Firestore jika live, atau langsung ke memori)
+     */
+    window.handleAddContent = async function (event) {
+      event.preventDefault();
+      const submitBtn = document.getElementById('submit-btn');
+      submitBtn.disabled = true;
+
+      const newItem = {
+        title: document.getElementById('input-title').value.trim(),
+        category: document.getElementById('input-category').value,
+        jenjang: document.getElementById('input-jenjang').value,
+        author: document.getElementById('input-author').value.trim(),
+        format: document.getElementById('input-format').value,
+        url: document.getElementById('input-url').value.trim(),
+        description: document.getElementById('input-description').value.trim(),
+        downloads: 1,
+        tags: ['Kontribusi SIT', document.getElementById('input-jenjang').value],
+        createdAt: Date.now()
+      };
+
+      try {
+        if (isFirebaseLive && db && currentUser) {
+          const publicColRef = collection(db, 'artifacts', appId, 'public', 'data', 'konten_sit');
+          await addDoc(publicColRef, {
+            ...newItem,
+            createdAt: serverTimestamp(),
+            uid: currentUser.uid
+          });
+          showToast('Alhamdulillah! Konten berhasil disimpan ke Cloud Firebase.');
+        } else {
+          newItem.id = 'local-' + Date.now();
+          allContents.unshift(newItem);
+          renderCategoryCards();
+          handleSearchAndFilter();
+          showToast('Konten berhasil ditambahkan ke daftar perpustakaan!');
+        }
+
+        document.getElementById('add-content-form').reset();
+        closeAddModal();
+      } catch (err) {
+        console.error('Error menyimpan konten:', err);
+        showToast('Terjadi kendala saat menyimpan. Silakan coba lagi.');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    };
+
+    /**
+     * Panduan Deploy GitHub & Firebase
+     */
+    window.openFirebaseGuide = function () {
+      const modal = document.getElementById('firebase-guide-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    };
+
+    window.closeFirebaseGuide = function () {
+      const modal = document.getElementById('firebase-guide-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.copyConfigSnippet = function () {
+      const text = document.getElementById('config-snippet').innerText;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('Contoh konfigurasi Firebase disalin ke clipboard!');
+    };
+
+    /**
+     * Utilitas Bantu
+     */
+    window.clearSearch = function () {
+      document.getElementById('search-input').value = '';
+      handleSearchAndFilter();
+    };
+
+    window.resetAllFilters = function () {
+      selectedCategory = 'Semua';
+      document.getElementById('search-input').value = '';
+      document.getElementById('jenjang-filter').value = 'Semua';
+      document.getElementById('sort-filter').value = 'newest';
+      document.getElementById('active-category-title').textContent = 'Semua Koleksi Sumber Belajar';
+      renderCategoryCards();
+      renderCategoryPills();
+      handleSearchAndFilter();
+    };
+
+    window.scrollToLibrary = function () {
+      document.getElementById('jelajah-konten').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3500);
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Inisialisasi Halaman Saat Dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategoryCards();
+      renderCategoryPills();
+      handleSearchAndFilter();
+      lucide.createIcons();
+      loadSchoolsFromGoogleSheet();
+      initCloudDatabase();
+    });
+  </script>
+</body>
+</html>
